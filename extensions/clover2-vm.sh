@@ -10,6 +10,11 @@ function extension_prepare_config__clover2_vm() {
 }
 
 function post_family_tweaks__45_clover2_vm() {
+	# The desktop package set can include this wizard in the cached rootfs.
+	if chroot_sdcard_with_stdout dpkg-query --status armbian-firstrun-gui >/dev/null 2>&1; then
+		chroot_sdcard_apt_get_remove --purge armbian-firstrun-gui || return
+	fi
+
 	clover2_vm_setup_firstboot_script
 	clover2_vm_configure_power_management
 }
