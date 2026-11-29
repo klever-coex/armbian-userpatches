@@ -37,7 +37,7 @@ clover2_build_ws_chroot() {
 	fi
 
 	chroot_sdcard "source /opt/ros/jazzy/setup.bash && cd ${ws_dir} && \
-		CCACHE_DIR=/ccache colcon build --symlink-install ${extra_args} \
+		CCACHE_DIR=/ccache MAKEFLAGS=-j1 colcon build --symlink-install ${extra_args} \
 		--cmake-args -DBUILD_TESTING=0 ${ccache_args}"
 
 	if [[ -n "${ccache_args}" ]]; then
