@@ -31,6 +31,7 @@ dtparam=fan_temp2=80000,fan_temp2_hyst=3000,fan_temp2_speed=255
 dtoverlay=uart0-pi5
 dtparam=i2c_arm=on
 dtparam=spi=on
+dtoverlay=imx219
 
 [cm5]
 camera_auto_detect=0
