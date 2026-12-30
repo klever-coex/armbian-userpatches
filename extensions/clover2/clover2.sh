@@ -82,10 +82,8 @@ clover2_resolve_version() {
 	local version hash
 
 	hash="$(cd "${CLOVER2_WS_DIR}" && clover2 version compose --field git_hash)"
-	version="$(git -C "${CLOVER2_WS_DIR}" describe --tags --exact-match 2>/dev/null)"
-
-	if [[ -z "$version" ]]; then
-		version="$(cd "${CLOVER2_WS_DIR}" && clover2 version compose --field version)";
+	if ! version="$(git -C "${CLOVER2_WS_DIR}" describe --tags --exact-match 2>/dev/null)"; then
+		version="$(cd "${CLOVER2_WS_DIR}" && clover2 version compose --field version)"
 	fi
 
 	CLOVER2_VERSION="${version}"
